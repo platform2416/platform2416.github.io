@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="스파이더K">
+  <rect width="64" height="64" rx="14" fill="#0B1526"/>
+  <path d="M21 15v34" stroke="#B8FF3C" stroke-width="7.4" stroke-linecap="round"/>
+  <path d="M24.6 32.2 41 15.4" stroke="#B8FF3C" stroke-width="6.6" stroke-linecap="round"/>
+  <path d="M24.6 31.8 41.8 46.6" stroke="#B8FF3C" stroke-width="6.6" stroke-linecap="round"/>
+</svg>

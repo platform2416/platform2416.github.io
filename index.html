@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스파이더K | 배달대행 통합 플랫폼 · 전국 K대리점 창업</title>
+<meta name="description" content="스파이더K는 가맹점·기사·지점이 함께 남는 배달대행 통합 플랫폼입니다. 상권 분석부터 정산·세무, 기사 운영까지 전국 K대리점 창업을 함께 준비합니다. 상담 1688-1825.">
+<meta name="theme-color" content="#08101E">
+<script>document.documentElement.classList.add("js");</script>
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://platform2416.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스파이더K">
+<meta property="og:title" content="스파이더K | 배달대행 통합 플랫폼 · 전국 K대리점 창업">
+<meta property="og:description" content="가맹점·기사·지점이 함께 남는 배달대행 통합 플랫폼. 상권 분석부터 정산·세무, 기사 운영까지 함께 세팅합니다.">
+<meta property="og:url" content="https://platform2416.github.io/">
+<meta property="og:image" content="https://platform2416.github.io/assets/img/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "스파이더K",
+  "alternateName": "SpiderK",
+  "url": "https://platform2416.github.io/",
+  "description": "배달대행 통합 플랫폼. 가맹점·기사·지점 상생 운영과 전국 K대리점 창업을 지원합니다.",
+  "telephone": "+82-1688-1825",
+  "email": "best_2416@naver.com",
+  "areaServed": "KR"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<header class="header" id="site-header">
+  <div class="wrap header__inner">
+    <a class="brand" href="index.html" aria-label="스파이더K 홈">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <rect x="0.6" y="0.6" width="38.8" height="38.8" rx="11" fill="#121F35" stroke="rgba(255,255,255,0.14)"/>
+        <path d="M13.2 10.4v19.2" stroke="#B8FF3C" stroke-width="4.4" stroke-linecap="round"/>
+        <path d="M15.4 20.1 25.6 10.9" stroke="#B8FF3C" stroke-width="4" stroke-linecap="round"/>
+        <path d="M15.4 19.9 26.1 29.2" stroke="#B8FF3C" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand__name">스파이더<em>K</em></span>
+    </a>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="#about">회사 소개</a></li>
+        <li><a class="nav__link" href="#franchise">K대리점 창업</a></li>
+        <li><a class="nav__link" href="#download">프로그램</a></li>
+        <li><a class="nav__link" href="#news">소식</a></li>
+        <li><a class="nav__link" href="#contact">문의</a></li>
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__tel" href="tel:1688-1825">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a12 12 0 0 0 5.6 5.6l1.4-2.2L19.6 15V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z"/></svg>
+        <span>1688-1825</span>
+      </a>
+      <a class="btn btn--sm header__cta" href="#contact">창업 문의</a>
+      <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="site-drawer" aria-label="메뉴 열기">
+        <span class="menu-btn__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="site-drawer">
+  <a class="drawer__link" href="#about">회사 소개 <span>ABOUT</span></a>
+  <a class="drawer__link" href="#franchise">K대리점 창업 <span>FRANCHISE</span></a>
+  <a class="drawer__link" href="#download">프로그램 다운로드 <span>PROGRAM</span></a>
+  <a class="drawer__link" href="#news">스파이더K 소식 <span>NEWS</span></a>
+  <a class="drawer__link" href="#contact">창업·제휴 문의 <span>CONTACT</span></a>
+  <div class="drawer__actions">
+    <a class="btn btn--block" href="tel:1688-1825">1688-1825 전화 상담</a>
+    <a class="btn btn--ghost btn--block" href="#contact">문의 남기기</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="hero__web" aria-hidden="true"></div>
+    <div class="hero__web hero__web--rings" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <div>
+        <p class="hero__badge"><b>배달대행</b> 통합 플랫폼 · 전국 K대리점 창업 파트너</p>
+        <h1 class="hero__title">
+          촘촘한 배달망,<br>
+          <span class="brand-line"><span>스파이더K</span></span>
+        </h1>
+        <p class="hero__sub">
+          가맹점, 기사, 지점이 각자의 자리에서 남는 구조를 먼저 봅니다.
+          <strong>상권 분석부터 정산·세무, 기사 운영</strong>까지 —
+          오픈 전 과정을 함께 세팅하는 배달대행 통합 플랫폼입니다.
+        </p>
+        <div class="hero__actions">
+          <a class="btn" href="#contact">
+            K대리점 창업 문의
+            <svg class="btn__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 10.5l4 4 4-4M4.5 19h15"/></svg>
+            프로그램 다운로드
+          </a>
+        </div>
+        <p class="hero__meta">
+          <a href="tel:1688-1825">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a12 12 0 0 0 5.6 5.6l1.4-2.2L19.6 15V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z"/></svg>
+            1688-1825
+          </a>
+          <span class="dot" aria-hidden="true"></span>
+          <a href="tel:1688-5663">1688-5663</a>
+          <span class="dot" aria-hidden="true"></span>
+          <a href="mailto:best_2416@naver.com">best_2416@naver.com</a>
+        </p>
+      </div>
+
+      <div class="loop-card">
+        <div class="loop-card__head">
+          <h2>스파이더K 운영 한 바퀴</h2>
+          <span>ONE LOOP</span>
+        </div>
+        <ul class="loop">
+          <li class="loop__item">
+            <span class="loop__num" aria-hidden="true">01</span>
+            <div class="loop__body">
+              <p class="loop__title">가맹점 <em>주문 · 정산</em></p>
+              <p class="loop__desc">주문 접수부터 수수료·배달비 정산 내역까지 한 화면에서 확인합니다.</p>
+            </div>
+          </li>
+          <li class="loop__item">
+            <span class="loop__num" aria-hidden="true">02</span>
+            <div class="loop__body">
+              <p class="loop__title">기사 <em>배차 · 배달료</em></p>
+              <p class="loop__desc">배차 요청과 배달 진행, 배달료 내역을 앱에서 바로 확인합니다.</p>
+            </div>
+          </li>
+          <li class="loop__item">
+            <span class="loop__num" aria-hidden="true">03</span>
+            <div class="loop__body">
+              <p class="loop__title">K대리점 <em>기사 · 정산 관리</em></p>
+              <p class="loop__desc">기사 배차와 가맹점 정산 마감을 대리점 단위로 관리합니다.</p>
+            </div>
+          </li>
+          <li class="loop__item">
+            <span class="loop__num" aria-hidden="true">04</span>
+            <div class="loop__body">
+              <p class="loop__title">본사 <em>정책 · 시스템</em></p>
+              <p class="loop__desc">요율 정책과 프로그램 업데이트, 계약 서류 양식을 지원합니다.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="loop-card__foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          가맹점 · 기사 · 지점이 함께 남는 구조를 먼저 봅니다
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track">
+      <span>상권 분석</span><span>수익 구조 설계</span><span>정산 · 세무</span><span>기사 관리</span><span>유상운송보험</span><span>계약 서류</span><span>오픈 지원</span>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">About</p>
+        <h2 class="section__title">배달대행은 결국 <span class="hl">운영 싸움</span>입니다</h2>
+        <p class="section__lead">
+          차량이 빨라도 정산이 틀리면 지점은 못 버팁니다. 스파이더K는 배차 속도만 앞세우는 플랫폼이 아니라,
+          매일 반복되는 정산과 서류, 기사 관리, 안전 기준을 줄이는 쪽으로 설계합니다.
+        </p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 19.2c.6-3.2 2.8-4.9 5.6-4.9s5 1.7 5.6 4.9"/><path d="M16.2 5.6a3 3 0 0 1 0 5.6"/><path d="M17.6 14.6c2 .6 3.3 2.1 3.8 4.4"/></svg>
+          </div>
+          <h3 class="card__title">상생 운영 구조</h3>
+          <p class="card__desc">가맹점 수수료, 기사 배달료, 지점 수익을 따로 떼어 확인합니다. 배분 기준은 계약 전에 숫자로 확인하세요.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.2 3v4.8H19"/><path d="M9 12.5h7M9 16.5h5"/></svg>
+          </div>
+          <h3 class="card__title">정산 · 세무 편의</h3>
+          <p class="card__desc">대리점별 가맹점 매출과 기사 원천세 자료를 정리해, 신고 시즌에 돌리는 반복 작업을 줄입니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 5.7v5.6c0 4.4-2.9 7.6-7 9.3-4.1-1.7-7-4.9-7-9.3V5.7L12 3.2Z"/><path d="m9 11.8 2.1 2.1 4-4.1"/></svg>
+          </div>
+          <h3 class="card__title">안전 기준 준수</h3>
+          <p class="card__desc">유상운송보험 가입과 자격 요건, 계약 서류를 기본 절차로 둡니다. 보험 가입은 2026년 12월 3일부터 전면 의무입니다.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3 class="card__title">창업 파트너</h3>
+          <p class="card__desc">상권 분석, 기사 모집, 단가 설계, 오픈 첫 달 운영까지 같이 봅니다. 혼자 시작하지 않으셔도 됩니다.</p>
+        </article>
+      </div>
+
+      <div class="principle reveal">
+        <div class="principle__item">
+          <p class="principle__no">RULE 01</p>
+          <p class="principle__title">숫자로 확인</p>
+          <p class="principle__desc">수수료·배달비·기사 단가를 항목별로 나눠 계약 전에 확인합니다.</p>
+        </div>
+        <div class="principle__item">
+          <p class="principle__no">RULE 02</p>
+          <p class="principle__title">서류로 남김</p>
+          <p class="principle__desc">계약서, 보험 가입, 교육 이수 내역을 문서로 남겨 두고 관리합니다.</p>
+        </div>
+        <div class="principle__item">
+          <p class="principle__no">RULE 03</p>
+          <p class="principle__title">매일 같은 기준</p>
+          <p class="principle__desc">배차와 정산 기준을 매일 같게 유지합니다. 기준이 흔들리면 기사님들이 먼저 떠납니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FRANCHISE ================= -->
+  <section class="section section--alt" id="franchise">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">K대리점 창업</p>
+        <h2 class="section__title">희망 상권부터 <span class="hl">같이 확인</span>합니다</h2>
+        <p class="section__lead">
+          전국 K대리점 창업 파트너입니다. 지역과 규모가 다르면 답도 달라야 하니,
+          상담에서 상권·기사 수급·초기 비용을 항목별로 나눠 확인하고 진행 여부를 정합니다.
+        </p>
+      </div>
+
+      <div class="points">
+        <div class="point reveal">
+          <span class="point__no" aria-hidden="true">01</span>
+          <div>
+            <h3 class="point__title">상권 진단</h3>
+            <p class="point__desc">배달 수요, 경쟁 지점, 라이더 풀을 먼저 봅니다. 숫자가 안 맞으면 시작하지 않는 게 맞습니다.</p>
+          </div>
+        </div>
+        <div class="point reveal">
+          <span class="point__no" aria-hidden="true">02</span>
+          <div>
+            <h3 class="point__title">수익 구조 설계</h3>
+            <p class="point__desc">가맹점 수수료와 기사 단가, 지점 마진을 분리해 실제로 남는 구조를 잡습니다.</p>
+          </div>
+        </div>
+        <div class="point reveal">
+          <span class="point__no" aria-hidden="true">03</span>
+          <div>
+            <h3 class="point__title">정산 · 세무 세팅</h3>
+            <p class="point__desc">대리점별 매출 분류와 기사 원천세 자료 정리까지 오픈 초기에 세팅합니다.</p>
+          </div>
+        </div>
+        <div class="point reveal">
+          <span class="point__no" aria-hidden="true">04</span>
+          <div>
+            <h3 class="point__title">기사 운영</h3>
+            <p class="point__desc">모집 문구, 배차 기준, 사고·보험 대응 절차를 오픈 전에 정리해 둡니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="steps-wrap reveal">
+        <ol class="steps">
+          <li class="step">
+            <div class="step__top"><span class="step__no">STEP 01</span><span class="step__line" aria-hidden="true"></span></div>
+            <h3 class="step__title">문의</h3>
+            <p class="step__desc">전화·메일로 지역과 상황을 알려주세요. 준비하실 서류부터 안내합니다.</p>
+          </li>
+          <li class="step">
+            <div class="step__top"><span class="step__no">STEP 02</span><span class="step__line" aria-hidden="true"></span></div>
+            <h3 class="step__title">상권 · 조건 협의</h3>
+            <p class="step__desc">상권과 규모를 보고 수수료·단가·계약 조건을 숫자로 맞춥니다.</p>
+          </li>
+          <li class="step">
+            <div class="step__top"><span class="step__no">STEP 03</span><span class="step__line" aria-hidden="true"></span></div>
+            <h3 class="step__title">시스템 세팅</h3>
+            <p class="step__desc">기사앱, 가맹점 프로그램, 정산 기준을 세팅하고 테스트합니다.</p>
+          </li>
+          <li class="step">
+            <div class="step__top"><span class="step__no">STEP 04</span><span class="step__line" aria-hidden="true"></span></div>
+            <h3 class="step__title">오픈 운영</h3>
+            <p class="step__desc">오픈 첫 달은 배차와 정산을 같이 보면서 기준을 잡습니다.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="faq reveal" id="faq">
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a1">
+            창업 비용은 얼마나 드나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a1" role="region"><div class="faq__a-inner">
+            상권 규모, 기사 수, 초기 장비에 따라 달라서 한 줄로 말하기 어렵습니다.
+            희망 지역과 예상 규모를 알려주시면 항목별로 나눠 안내드립니다.
+            <strong>계약 전에 총액과 항목을 서면으로 확인</strong>하세요.
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2">
+            배달대행 경험이 없어도 되나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a2" role="region"><div class="faq__a-inner">
+            됩니다. 상권 분석, 기사 모집, 단가 설계, 계약 서류까지 오픈 전 과정을 함께 준비합니다.
+            다만 현장 운영은 직접 하셔야 하니, 하루에 몇 시간을 쓸 수 있는지부터 정해 두시는 게 좋습니다.
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3">
+            어느 지역까지 상담하나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a3" role="region"><div class="faq__a-inner">
+            전국 기준으로 상담합니다. 희망 지역을 알려주시면 해당 상권의 배달 수요와 경쟁 상황을 먼저 확인해 드립니다.
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4">
+            기사는 어떻게 모집하나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a4" role="region"><div class="faq__a-inner">
+            지역 채널과 기존 기사 네트워크를 함께 씁니다. 모집 문구, 처우 안내, 배차 기준을 오픈 전에 정리해 두면
+            초기 이탈이 줄어듭니다.
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5">
+            정산은 어떻게 확인하나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a5" role="region"><div class="faq__a-inner">
+            주문 단위로 중개수수료, 가맹점 부담 배달비, 기사 배달료를 분리해 확인할 수 있게 세팅합니다.
+            가맹점에 안내할 항목도 같은 기준으로 맞춰 둡니다.
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a6">
+            계약 조건은 어떻게 정해지나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a6" role="region"><div class="faq__a-inner">
+            지역과 규모에 따라 다릅니다. 확정 전에 조항을 서면으로 확인하실 수 있고,
+            이해가 안 되는 부분은 상담에서 하나씩 짚어 드립니다.
+          </div></div>
+        </div>
+        <div class="faq__item">
+          <h3><button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a7">
+            프로그램은 언제 받을 수 있나요?
+            <span class="faq__mark" aria-hidden="true"></span>
+          </button></h3>
+          <div class="faq__a" id="faq-a7" role="region"><div class="faq__a-inner">
+            현재 설치 파일 배포를 준비하고 있습니다. 상담과 승인 후 전용 링크로 안내드립니다.
+            기사님은 유상운송보험 가입과 자격 요건을 확인한 뒤 이용하실 수 있습니다.
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Program</p>
+        <h2 class="section__title">스파이더K <span class="hl">프로그램</span></h2>
+        <p class="section__lead">
+          기사님은 앱으로, 지점과 가맹점은 PC 프로그램으로 운영합니다.
+          설치 파일은 상담·승인 후 계정에 맞는 버전으로 안내드립니다.
+        </p>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card reveal">
+          <div class="dl-card__top">
+            <span class="dl-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 5.6h3.2"/><path d="M12 18.2h.01"/></svg>
+            </span>
+            <div>
+              <p class="dl-card__os">ANDROID · APK</p>
+              <h3 class="dl-card__name">스파이더K 기사앱</h3>
+            </div>
+          </div>
+          <p class="dl-card__desc">배차 요청부터 배달 완료, 배달료 확인까지 기사님 손안에서 끝냅니다.</p>
+          <ul class="dl-card__list">
+            <li>배차 요청 알림과 수락</li>
+            <li>배달 진행 처리와 배달료 내역</li>
+            <li>공지·교육 안내 확인</li>
+          </ul>
+          <div class="dl-card__foot">
+            <div class="dl-card__status">
+              <span class="badge badge--pending" data-dl-badge="rider">상담 후 링크 발급</span>
+              <span data-dl-meta="rider"></span>
+            </div>
+            <a class="btn btn--block" data-download="rider" href="#contact">링크 안내받기</a>
+          </div>
+        </article>
+
+        <article class="dl-card reveal">
+          <div class="dl-card__top">
+            <span class="dl-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="18.4" height="12.4" rx="1.8"/><path d="M8 20h8M12 16.4V20"/></svg>
+            </span>
+            <div>
+              <p class="dl-card__os">WINDOWS · PC</p>
+              <h3 class="dl-card__name">지점 · 가맹점 프로그램</h3>
+            </div>
+          </div>
+          <p class="dl-card__desc">주문과 배차 현황, 가맹점 정산을 한 화면에서 관리합니다.</p>
+          <ul class="dl-card__list">
+            <li>가맹점별 주문·수수료 확인</li>
+            <li>기사 배차와 정산 마감</li>
+            <li>정산·세무 자료 내려받기</li>
+          </ul>
+          <div class="dl-card__foot">
+            <div class="dl-card__status">
+              <span class="badge badge--pending" data-dl-badge="branch">상담 후 링크 발급</span>
+              <span data-dl-meta="branch"></span>
+            </div>
+            <a class="btn btn--block" data-download="branch" href="#contact">링크 안내받기</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="dl-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg>
+        <span>설치 파일은 아직 공개 배포 전입니다. 상담과 승인 후 계정에 맞는 버전을 안내드리고,
+        배포가 시작되면 이 페이지에서 바로 내려받을 수 있습니다.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= NEWS ================= -->
+  <section class="section section--alt" id="news">
+    <div class="wrap">
+      <div class="news__head reveal">
+        <div class="section__head">
+          <p class="eyebrow">News</p>
+          <h2 class="section__title">스파이더K <span class="hl">소식</span></h2>
+          <p class="section__lead">배달대행·배달앱 이슈를 현장 눈으로 정리합니다.</p>
+        </div>
+      </div>
+
+      <div class="posts">
+        <!-- POSTS:START -->
+        <a class="post-card reveal post-card--thumb" href="posts/2026-12-05-delivery-fee-cap.html">
+          <span class="post-card__thumb">
+            <img src="assets/img/news-2026-12-05-1.webp" alt="배달앱 주문과 가맹점, 라이더, 정산서를 표현한 일러스트" width="1600" height="900" loading="lazy" decoding="async">
+          </span>
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <time datetime="2026-12-05">2026.12.05</time>
+              <span class="tag">수수료 · 정책</span>
+            </div>
+            <h3 class="post-card__title">배달앱 수수료 15% 상한제, 지금 어디까지 왔나</h3>
+            <p class="post-card__desc">국회 정무위에 계류된 법안 3건의 쟁점과 알뜰배달 무료 폐지 검토, 라이더·점주 반발까지. 지사·가맹점이 지금 챙겨야 할 숫자를 정리했습니다.</p>
+            <span class="post-card__more">글 읽기 <svg class="btn__arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <!-- POSTS:END -->
+      </div>
+      <p class="news__more">
+        네이버 블로그 <a href="https://blog.naver.com/no1platform" target="_blank" rel="noopener">no1platform</a>에서도 같은 글을 연재합니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="section__head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section__title">창업 · 제휴 <span class="hl">문의</span></h2>
+        <p class="section__lead">지역과 상황만 알려주시면 준비해서 연락드립니다. 급하면 전화가 제일 빠릅니다.</p>
+      </div>
+
+      <div class="contact">
+        <div class="contact__channels reveal">
+          <a class="tel-card" href="tel:1688-1825">
+            <span class="tel-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a12 12 0 0 0 5.6 5.6l1.4-2.2L19.6 15V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z"/></svg>
+            </span>
+            <span>
+              <span class="tel-card__label">대표전화</span>
+              <span class="tel-card__value">1688-1825</span>
+            </span>
+            <span class="tel-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="tel-card" href="tel:1688-5663">
+            <span class="tel-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a12 12 0 0 0 5.6 5.6l1.4-2.2L19.6 15V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z"/></svg>
+            </span>
+            <span>
+              <span class="tel-card__label">상담전화</span>
+              <span class="tel-card__value">1688-5663</span>
+            </span>
+            <span class="tel-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <a class="tel-card" href="mailto:best_2416@naver.com">
+            <span class="tel-card__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="m3.8 6.4 8.2 6 8.2-6"/></svg>
+            </span>
+            <span>
+              <span class="tel-card__label">이메일</span>
+              <span class="tel-card__value tel-card__value--sm">best_2416@naver.com</span>
+            </span>
+            <span class="tel-card__go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
+          </a>
+          <div class="contact__prep">
+            <p class="contact__prep-title">문의 전에 정리해 두시면 빠릅니다</p>
+            <ul class="contact__prep-list">
+              <li>희망 지역 (동·읍면 단위까지)</li>
+              <li>예상 기사 수와 배달 범위</li>
+              <li>오픈 희망 시기</li>
+            </ul>
+          </div>
+          <p class="contact__note">
+            <b>전화가 어려우시면</b> 아래에 남겨 주세요. 작성한 내용을 메일로 보내드리는 방식이라
+            이 페이지에서 바로 전송되지는 않습니다. 확인 후 연락드립니다.
+          </p>
+        </div>
+
+        <div class="form-card reveal">
+          <h3 class="form-card__title">간편 문의 작성</h3>
+          <p class="form-card__hint">필수 항목을 채우면 메일 앱으로 내용이 넘어갑니다. 복사해서 문자·메일로 보내셔도 됩니다.</p>
+
+          <form class="form" id="inquiry-form" novalidate>
+            <div class="form__row form__row--2">
+              <div class="field" data-field="name">
+                <label class="field__label" for="f-name">이름<span class="req">*</span></label>
+                <input class="field__input" id="f-name" name="name" type="text" autocomplete="name" placeholder="성함">
+                <p class="field__error">이름을 적어 주세요.</p>
+              </div>
+              <div class="field" data-field="phone">
+                <label class="field__label" for="f-phone">연락처<span class="req">*</span></label>
+                <input class="field__input" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+                <p class="field__error">연락 가능한 번호를 적어 주세요.</p>
+              </div>
+            </div>
+
+            <div class="form__row form__row--2">
+              <div class="field" data-field="region">
+                <label class="field__label" for="f-region">희망 지역</label>
+                <input class="field__input" id="f-region" name="region" type="text" placeholder="예: 경기 수원">
+              </div>
+              <div class="field" data-field="type">
+                <label class="field__label" for="f-type">문의 유형</label>
+                <select class="field__select" id="f-type" name="type">
+                  <option value="K대리점 창업">K대리점 창업</option>
+                  <option value="기사 지원 · 문의">기사 지원 · 문의</option>
+                  <option value="가맹점 제휴">가맹점 제휴</option>
+                  <option value="프로그램 문의">프로그램 문의</option>
+                  <option value="기타">기타</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field" data-field="message">
+              <label class="field__label" for="f-message">문의 내용<span class="req">*</span></label>
+              <textarea class="field__textarea" id="f-message" name="message" placeholder="현재 상황과 궁금한 점을 적어 주세요. (예: 수원에서 지점 창업을 알아보고 있습니다)"></textarea>
+              <p class="field__error">문의 내용을 적어 주세요.</p>
+            </div>
+
+            <div class="form__actions">
+              <button class="btn" type="submit" id="form-mail">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.4"/><path d="m3.8 6.4 8.2 6 8.2-6"/></svg>
+                메일 앱으로 보내기
+              </button>
+              <button class="btn btn--ghost" type="button" id="form-copy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 5.5A1.5 1.5 0 0 0 13.5 4H6a2 2 0 0 0-2 2v7.5A1.5 1.5 0 0 0 5.5 15"/></svg>
+                내용 복사
+              </button>
+            </div>
+            <p class="form__foot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10" rx="2.2"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></svg>
+              <span>입력한 내용은 이 페이지에서 서버로 보내지 않습니다. 메일 앱이나 복사한 내용으로만 전달됩니다.</span>
+            </p>
+            <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div>
+        <a class="footer__brand brand" href="index.html">
+          <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect x="0.6" y="0.6" width="38.8" height="38.8" rx="11" fill="#121F35" stroke="rgba(255,255,255,0.14)"/>
+            <path d="M13.2 10.4v19.2" stroke="#B8FF3C" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M15.4 20.1 25.6 10.9" stroke="#B8FF3C" stroke-width="4" stroke-linecap="round"/>
+            <path d="M15.4 19.9 26.1 29.2" stroke="#B8FF3C" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand__name">스파이더<em>K</em></span>
+        </a>
+        <p class="footer__desc">배달대행 통합 플랫폼. 가맹점·기사·지점이 함께 남는 운영 구조를 만듭니다.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Menu</h4>
+        <ul>
+          <li><a href="#about">회사 소개</a></li>
+          <li><a href="#franchise">K대리점 창업</a></li>
+          <li><a href="#download">프로그램 다운로드</a></li>
+          <li><a href="#news">스파이더K 소식</a></li>
+          <li><a href="#contact">창업·제휴 문의</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:1688-1825">1688-1825</a></li>
+          <li><a href="tel:1688-5663">1688-5663</a></li>
+          <li><a href="mailto:best_2416@naver.com">best_2416@naver.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 스파이더K. 배달대행 통합 플랫폼.</p>
+      <p>본 사이트의 안내 내용은 상담 전 참고용이며, 실제 계약 조건과 프로그램 제공 범위는 상담을 통해 확정됩니다.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn--ghost" href="tel:1688-1825">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.2 1.4a12 12 0 0 0 5.6 5.6l1.4-2.2L19.6 15V19a1 1 0 0 1-1.1 1A16 16 0 0 1 4 5.1 1 1 0 0 1 5 4Z"/></svg>
+    전화 상담
+  </a>
+  <a class="btn" href="#contact">창업 문의</a>
+</div>
+
+<script src="assets/js/site-config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
