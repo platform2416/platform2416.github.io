@@ -286,6 +286,67 @@
         </div>
       </div>
 
+      <!-- 라이더 예상 수익 계산기 -->
+      <div class="calc reveal" id="rider-calc">
+        <div class="calc__head">
+          <p class="eyebrow">Rider Simulation</p>
+          <h3 class="calc__title">라이더 <span class="hl">예상 월 수익</span> 계산기</h3>
+          <p class="calc__lead">하루 근무 시간과 주 근무 일수를 눌러 보세요. 예상 월 수익이 바로 계산됩니다.</p>
+        </div>
+
+        <div class="calc__body">
+          <div class="calc__controls">
+            <fieldset class="calc__field">
+              <legend class="calc__label">하루 근무 시간</legend>
+              <div class="calc__chips calc__chips--hours" role="group" aria-label="하루 근무 시간">
+                <button class="chip" type="button" data-calc-hours="4" aria-pressed="false">4시간</button>
+                <button class="chip" type="button" data-calc-hours="6" aria-pressed="false">6시간</button>
+                <button class="chip" type="button" data-calc-hours="8" aria-pressed="true">8시간</button>
+                <button class="chip" type="button" data-calc-hours="10" aria-pressed="false">10시간</button>
+                <button class="chip" type="button" data-calc-hours="12" aria-pressed="false">12시간</button>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc__field">
+              <legend class="calc__label">주 근무 일수</legend>
+              <div class="calc__chips calc__chips--days" role="group" aria-label="주 근무 일수">
+                <button class="chip" type="button" data-calc-days="3" aria-pressed="false">3일</button>
+                <button class="chip" type="button" data-calc-days="4" aria-pressed="false">4일</button>
+                <button class="chip" type="button" data-calc-days="5" aria-pressed="true">5일</button>
+                <button class="chip" type="button" data-calc-days="6" aria-pressed="false">6일</button>
+                <button class="chip" type="button" data-calc-days="7" aria-pressed="false">7일</button>
+              </div>
+            </fieldset>
+
+            <div class="calc__adv">
+              <label class="calc__adv-field" for="calc-fee">
+                <span class="calc__adv-label">건당 배달료 (원)</span>
+                <input class="calc__input" id="calc-fee" type="number" inputmode="numeric" min="0" max="20000" step="100" value="3500">
+              </label>
+              <label class="calc__adv-field" for="calc-perhour">
+                <span class="calc__adv-label">시간당 배달 건수</span>
+                <input class="calc__input" id="calc-perhour" type="number" inputmode="decimal" min="0" max="10" step="0.5" value="3">
+              </label>
+            </div>
+            <p class="calc__adv-note">건당 배달료와 시간당 건수는 지역·시간대마다 다릅니다. 우리 동네 기준으로 바꿔 보세요.</p>
+          </div>
+
+          <div class="calc__result">
+            <p class="calc__result-label">예상 월 수익</p>
+            <p class="calc__amount"><strong id="calc-month">1,824,900</strong><span>원</span></p>
+            <dl class="calc__meta">
+              <div><dt>하루 예상 배달</dt><dd id="calc-day-count">24건</dd></div>
+              <div><dt>월 예상 배달</dt><dd id="calc-month-count">521건</dd></div>
+            </dl>
+            <p class="calc__formula" id="calc-formula">8시간 × 시간당 3건 × 3,500원 × 주 5일 × 4.345주</p>
+            <a class="calc__cta" href="#contact" data-calc-cta>기사 지원 문의하기
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+        <p class="calc__note">※ 지역·시간대·피크타임 및 개인 수행 건수에 따라 달라지는 참고용 시뮬레이션입니다.</p>
+      </div>
+
       <div class="steps-wrap reveal">
         <ol class="steps">
           <li class="step">
@@ -309,6 +370,33 @@
             <p class="step__desc">오픈 첫 달은 배차와 정산을 같이 보면서 기준을 잡습니다.</p>
           </li>
         </ol>
+      </div>
+
+      <!-- 본사 지원 3대 강점 -->
+      <div class="support reveal">
+        <div class="support__head">
+          <p class="eyebrow">Head Office Support</p>
+          <h3 class="support__title">K대리점을 여는 순간부터, <span class="hl">본사가 같이 하는 일</span></h3>
+          <p class="support__lead">문의 한 번으로 끝나지 않습니다. 영업·모집, 바이크와 보험, 정산·세무까지 세 가지를 본사가 같이 봅니다.</p>
+        </div>
+        <div class="support__grid">
+          <article class="support__item">
+            <span class="support__no" aria-hidden="true">01</span>
+            <h4 class="support__name">권역 가맹점 영업·라이더 모집 지원</h4>
+            <p class="support__desc">권역 안 가맹점 영업 자료와 모집 문구, 라이더 모집 채널을 같이 씁니다. 신규 지점이 혼자 뛰지 않게 본사가 뒤에서 밀어 드립니다.</p>
+          </article>
+          <article class="support__item">
+            <span class="support__no" aria-hidden="true">02</span>
+            <h4 class="support__name">바이크 리스·유상운송/시간제 보험 관리 안내</h4>
+            <p class="support__desc">바이크 리스 조건과 유상운송보험·시간제 보험 가입 절차를 안내합니다. 기사님이 언제 가입하고 언제 갱신해야 하는지 함께 관리합니다.</p>
+          </article>
+          <article class="support__item">
+            <span class="support__no" aria-hidden="true">03</span>
+            <h4 class="support__name">정산·세무 관리 지원</h4>
+            <p class="support__desc">가맹점 매출과 기사 배달료, 원천세 자료를 항목별로 정리합니다. 신고 시즌에 다시 계산하지 않도록 기준을 처음부터 맞춰 둡니다.</p>
+          </article>
+        </div>
+        <p class="support__note">지원 범위와 비용은 상권·규모에 따라 달라서 상담에서 항목별로 확인합니다.</p>
       </div>
 
       <div class="faq reveal" id="faq">
@@ -393,67 +481,217 @@
         <p class="eyebrow">Program</p>
         <h2 class="section__title">스파이더K <span class="hl">프로그램</span></h2>
         <p class="section__lead">
-          기사님은 앱으로, 지점과 가맹점은 PC 프로그램으로 운영합니다.
-          설치 파일은 상담·승인 후 계정에 맞는 버전으로 안내드립니다.
+          데스크탑·모바일·필수 설치로 나눠 두었습니다. 바로 받을 수 있는 파일은 내려받고,
+          상담 후 발급되는 파일은 문의로 연결됩니다.
         </p>
       </div>
 
-      <div class="dl-grid">
-        <article class="dl-card reveal">
-          <div class="dl-card__top">
-            <span class="dl-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 5.6h3.2"/><path d="M12 18.2h.01"/></svg>
-            </span>
-            <div>
-              <p class="dl-card__os">ANDROID · APK</p>
-              <h3 class="dl-card__name">스파이더K 기사앱</h3>
-            </div>
-          </div>
-          <p class="dl-card__desc">배차 요청부터 배달 완료, 배달료 확인까지 기사님 손안에서 끝냅니다.</p>
-          <ul class="dl-card__list">
-            <li>배차 요청 알림과 수락</li>
-            <li>배달 진행 처리와 배달료 내역</li>
-            <li>공지·교육 안내 확인</li>
-          </ul>
-          <div class="dl-card__foot">
-            <div class="dl-card__status">
-              <span class="badge badge--pending" data-dl-badge="rider">상담 후 링크 발급</span>
-              <span data-dl-meta="rider"></span>
-            </div>
-            <a class="btn btn--block" data-download="rider" href="#contact">링크 안내받기</a>
-          </div>
-        </article>
+      <div class="dl-tabs reveal" role="tablist" aria-label="프로그램 다운로드 분류">
+        <button class="dl-tab is-active" type="button" role="tab" id="dl-tab-pc" aria-selected="true" aria-controls="dl-pane-pc" data-dl-tab="pc">
+          <span class="dl-tab__label">데스크탑</span><span class="dl-tab__os">(PC)</span><span class="dl-tab__n">2</span>
+        </button>
+        <button class="dl-tab" type="button" role="tab" id="dl-tab-mobile" aria-selected="false" aria-controls="dl-pane-mobile" data-dl-tab="mobile" tabindex="-1">
+          <span class="dl-tab__label">모바일</span><span class="dl-tab__os">(휴대폰)</span><span class="dl-tab__n">3</span>
+        </button>
+        <button class="dl-tab" type="button" role="tab" id="dl-tab-etc" aria-selected="false" aria-controls="dl-pane-etc" data-dl-tab="etc" tabindex="-1">
+          <span class="dl-tab__label">필수 설치</span><span class="dl-tab__os">(기타)</span><span class="dl-tab__n">2</span>
+        </button>
+      </div>
 
-        <article class="dl-card reveal">
-          <div class="dl-card__top">
-            <span class="dl-card__icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="18.4" height="12.4" rx="1.8"/><path d="M8 20h8M12 16.4V20"/></svg>
-            </span>
-            <div>
-              <p class="dl-card__os">WINDOWS · PC</p>
-              <h3 class="dl-card__name">지점 · 가맹점 프로그램</h3>
-            </div>
+      <div class="dl-panes reveal">
+        <div class="dl-pane is-active" id="dl-pane-pc" role="tabpanel" aria-labelledby="dl-tab-pc" data-dl-pane="pc" tabindex="0">
+          <p class="dl-pane__os">Windows 7 이상 · 설치 파일(.exe)</p>
+          <div class="dl-grid">
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4" width="18.4" height="12.4" rx="1.8"/><path d="M8 20h8M12 16.4V20"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">WINDOWS · PC</p>
+                  <h3 class="dl-card__name">스파이더K 관리자 PC</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">지점·대리점 운영 화면. 기사 배차와 가맹점 정산 마감, 권한 관리를 PC에서 처리합니다.</p>
+              <ul class="dl-card__list">
+                <li>배차 현황판과 기사 관리</li>
+                <li>가맹점별 정산 마감</li>
+                <li>공지·계약 서류 내려받기</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--pending" data-dl-badge="admin_pc">상담 후 링크 발급</span>
+                  <span data-dl-meta="admin_pc"></span>
+                </div>
+                <a class="btn btn--block" data-download="admin_pc" href="#contact">링크 안내받기</a>
+              </div>
+            </article>
+
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.2 10.2a1.6 1.6 0 0 1-1.6 1.4H6.8a1.6 1.6 0 0 1-1.6-1.4L4 9Z"/><path d="M8.4 9V6.6a3.6 3.6 0 0 1 7.2 0V9"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">WINDOWS · PC</p>
+                  <h3 class="dl-card__name">스파이더K 가맹점 PC</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">매장 카운터에서 주문과 배달 현황, 수수료·정산 내역을 한 화면으로 봅니다.</p>
+              <ul class="dl-card__list">
+                <li>주문 접수·진행 처리</li>
+                <li>수수료·배달비 내역 확인</li>
+                <li>일별·월별 리포트 출력</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--pending" data-dl-badge="merchant_pc">상담 후 링크 발급</span>
+                  <span data-dl-meta="merchant_pc"></span>
+                </div>
+                <a class="btn btn--block" data-download="merchant_pc" href="#contact">링크 안내받기</a>
+              </div>
+            </article>
           </div>
-          <p class="dl-card__desc">주문과 배차 현황, 가맹점 정산을 한 화면에서 관리합니다.</p>
-          <ul class="dl-card__list">
-            <li>가맹점별 주문·수수료 확인</li>
-            <li>기사 배차와 정산 마감</li>
-            <li>정산·세무 자료 내려받기</li>
-          </ul>
-          <div class="dl-card__foot">
-            <div class="dl-card__status">
-              <span class="badge badge--pending" data-dl-badge="branch">상담 후 링크 발급</span>
-              <span data-dl-meta="branch"></span>
-            </div>
-            <a class="btn btn--block" data-download="branch" href="#contact">링크 안내받기</a>
+        </div>
+
+        <div class="dl-pane" id="dl-pane-mobile" role="tabpanel" aria-labelledby="dl-tab-mobile" data-dl-pane="mobile" tabindex="0" hidden>
+          <p class="dl-pane__os">Android · iOS · APK 직접 설치</p>
+          <div class="dl-grid">
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 5.6h3.2"/><path d="M12 18.2h.01"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">ANDROID · iOS</p>
+                  <h3 class="dl-card__name">라이더 앱</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">배차 요청부터 배달 완료, 배달료 확인까지 라이더 손안에서 끝냅니다.</p>
+              <ul class="dl-card__list">
+                <li>배차 요청 알림과 수락</li>
+                <li>배달 진행 처리와 배달료 내역</li>
+                <li>공지·교육 안내 확인</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--pending" data-dl-badge="rider_app">상담 후 링크 발급</span>
+                  <span data-dl-meta="rider_app"></span>
+                </div>
+                <a class="btn btn--block" data-download="rider_app" href="#contact">링크 안내받기</a>
+              </div>
+            </article>
+
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 5.6h3.2"/><path d="M9.6 14.6l1.9 1.9 3.2-3.6"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">ANDROID</p>
+                  <h3 class="dl-card__name">관리자 앱</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">외근 중에도 배차 현황과 가맹점·기사 알림을 휴대폰으로 확인합니다.</p>
+              <ul class="dl-card__list">
+                <li>실시간 배차 현황</li>
+                <li>기사·가맹점 알림</li>
+                <li>정산 마감 알림</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--pending" data-dl-badge="admin_app">상담 후 링크 발급</span>
+                  <span data-dl-meta="admin_app"></span>
+                </div>
+                <a class="btn btn--block" data-download="admin_app" href="#contact">링크 안내받기</a>
+              </div>
+            </article>
+
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.4 5.6h3.2"/><path d="M12 18.2h.01"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">ANDROID · APK 직접 다운</p>
+                  <h3 class="dl-card__name">가맹점 앱</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">PC 없이 주문 확인과 정산 조회만 필요한 매장에서 쓰는 앱입니다.</p>
+              <ul class="dl-card__list">
+                <li>주문 알림·접수</li>
+                <li>수수료·정산 조회</li>
+                <li>APK 파일 직접 설치</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--pending" data-dl-badge="merchant_app">상담 후 링크 발급</span>
+                  <span data-dl-meta="merchant_app"></span>
+                </div>
+                <a class="btn btn--block" data-download="merchant_app" href="#contact">링크 안내받기</a>
+              </div>
+            </article>
           </div>
-        </article>
+        </div>
+
+        <div class="dl-pane" id="dl-pane-etc" role="tabpanel" aria-labelledby="dl-tab-etc" data-dl-pane="etc" tabindex="0" hidden>
+          <p class="dl-pane__os">PC 프로그램 실행 전 확인</p>
+          <div class="dl-grid">
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 8v4.4l2.8 1.8"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">WINDOWS 7 이상</p>
+                  <h3 class="dl-card__name">Microsoft .NET Framework 4.5</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">관리자·가맹점 PC 프로그램 실행에 필요한 기본 구성 요소입니다. Microsoft 공식 페이지에서 받아 설치하세요.</p>
+              <ul class="dl-card__list">
+                <li>PC 프로그램 설치 전 먼저 설치</li>
+                <li>이미 설치되어 있으면 건너뛰어도 됩니다</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--ready" data-dl-badge="dotnet">공식 안내</span>
+                  <span data-dl-meta="dotnet"></span>
+                </div>
+                <a class="btn btn--block" data-download="dotnet" href="https://www.microsoft.com/en-us/download/details.aspx?id=30653" target="_blank" rel="noopener">공식 페이지 열기</a>
+              </div>
+            </article>
+
+            <article class="dl-card dl-card--item">
+              <div class="dl-card__top">
+                <span class="dl-card__icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.2 3v4.8H19"/><path d="M9 13h7M9 16.5h4.5"/></svg>
+                </span>
+                <div>
+                  <p class="dl-card__os">PDF · 안내서</p>
+                  <h3 class="dl-card__name">가맹점·지점 사용 가이드</h3>
+                </div>
+              </div>
+              <p class="dl-card__desc">프로그램 설치 순서와 정산 확인 방법을 정리한 안내서입니다. 최신본은 상담 후 보내 드립니다.</p>
+              <ul class="dl-card__list">
+                <li>설치·초기 설정 순서</li>
+                <li>정산 마감과 자료 내려받기</li>
+              </ul>
+              <div class="dl-card__foot">
+                <div class="dl-card__status">
+                  <span class="badge badge--pending" data-dl-badge="guide">상담 후 링크 발급</span>
+                  <span data-dl-meta="guide"></span>
+                </div>
+                <a class="btn btn--block" data-download="guide" href="#contact">가이드 받기</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
 
       <p class="dl-note reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg>
-        <span>설치 파일은 아직 공개 배포 전입니다. 상담과 승인 후 계정에 맞는 버전을 안내드리고,
-        배포가 시작되면 이 페이지에서 바로 내려받을 수 있습니다.</span>
+        <span>PC 프로그램을 처음 설치한다면 <b>.NET Framework 4.5</b>를 먼저 설치한 뒤 관리자·가맹점 PC를 설치하세요.
+        나머지 설치 파일은 상담과 승인 후 계정에 맞는 버전으로 안내드리고, 배포가 시작되면 이 페이지에서 바로 내려받을 수 있습니다.</span>
       </p>
     </div>
   </section>
@@ -644,6 +882,18 @@
           <li><a href="mailto:best_2416@naver.com">best_2416@naver.com</a></li>
         </ul>
       </div>
+      <div class="footer__col footer__col--support">
+        <h4>Support</h4>
+        <a class="footer__kakao" id="kakao-link" href="#contact">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2c-4.9 0-8.9 3.1-8.9 6.9 0 2.5 1.5 4.7 3.9 6-.2.7-.6 2.1-.7 2.4-.1.4.2.5.5.3.4-.2 2.2-1.5 3-2.1.7.1 1.4.2 2.2.2 4.9 0 8.9-3.1 8.9-6.9S16.9 3.2 12 3.2Z"/></svg>
+          <span class="footer__kakao-label">카카오톡 1:1 상담</span>
+        </a>
+        <p class="footer__kakao-note" id="kakao-note">채널 링크 준비 중 · 전화 1688-1825</p>
+        <ul class="footer__legal">
+          <li><button class="footer__legal-link" type="button" data-modal-open="privacy">개인정보처리방침</button></li>
+          <li><button class="footer__legal-link" type="button" data-modal-open="location">위치기반서비스 이용약관</button></li>
+        </ul>
+      </div>
     </div>
     <div class="footer__bottom">
       <p>© 2026 스파이더K. 배달대행 통합 플랫폼.</p>
@@ -658,6 +908,86 @@
     전화 상담
   </a>
   <a class="btn" href="#contact">창업 문의</a>
+</div>
+
+<div class="modal" id="modal-privacy" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-title" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel" role="document">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modal-privacy-title">개인정보처리방침</h2>
+      <button class="modal__close" type="button" data-modal-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__lead">스파이더K는 상담과 프로그램 안내에 필요한 최소한의 개인정보만 받습니다. 아래 내용은 요약 안내이며, 프로그램 이용·계약 시 정식 방침을 서면으로 확인하실 수 있습니다.</p>
+      <h3>1. 받는 정보</h3>
+      <ul>
+        <li>문의 폼에 입력하신 이름, 연락처, 희망 지역, 문의 유형, 문의 내용</li>
+        <li>전화·메일 상담 과정에서 직접 알려주신 내용</li>
+      </ul>
+      <h3>2. 받는 방법</h3>
+      <ul>
+        <li>이 페이지의 문의 폼은 입력 내용을 서버로 보내지 않습니다. 메일 앱이나 문자로 전달되는 방식입니다.</li>
+        <li>전화·메일로 직접 주신 정보</li>
+      </ul>
+      <h3>3. 쓰는 목적</h3>
+      <ul>
+        <li>창업·제휴·기사 지원·프로그램 상담과 회신</li>
+        <li>계약 전 확인이 필요한 자료와 절차 안내</li>
+      </ul>
+      <h3>4. 보관과 파기</h3>
+      <p>상담 목적을 다하면 지체 없이 파기합니다. 관계 법령에 따라 보관이 필요한 정보는 해당 기간 동안만 보관한 뒤 파기합니다.</p>
+      <h3>5. 다른 곳에 주는 경우</h3>
+      <p>원칙적으로 제3자에게 제공하지 않습니다. 보험·리스 등 상담에 꼭 필요한 경우에는 미리 동의를 받고 필요한 범위만 전달합니다.</p>
+      <h3>6. 이용자의 권리</h3>
+      <p>본인 정보의 열람·정정·삭제·처리정지를 언제든 요청하실 수 있습니다. 아래 연락처로 말씀해 주시면 바로 처리합니다.</p>
+      <h3>7. 문의처</h3>
+      <p>전화 1688-1825 · 1688-5663 / 이메일 best_2416@naver.com</p>
+      <p class="modal__foot-note">방침이 바뀌면 이 페이지에 올려 안내합니다. 시행일: 2026년 12월 5일</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--sm" type="button" data-modal-close>확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-location" role="dialog" aria-modal="true" aria-labelledby="modal-location-title" hidden>
+  <div class="modal__backdrop" data-modal-close></div>
+  <div class="modal__panel" role="document">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modal-location-title">위치기반서비스 이용약관</h2>
+      <button class="modal__close" type="button" data-modal-close aria-label="닫기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__lead">라이더 앱과 관리자 앱은 배차와 배달 진행을 위해 위치정보를 사용합니다. 아래 내용은 요약 안내이며, 정식 약관 전문은 가입·계약 시 서면으로 확정됩니다.</p>
+      <h3>1. 쓰는 위치정보</h3>
+      <ul>
+        <li>라이더 단말의 현재 위치(위도·경도)와 배달 진행 중 위치</li>
+        <li>배차 요청을 받은 지점·가맹점의 위치</li>
+      </ul>
+      <h3>2. 쓰는 목적</h3>
+      <ul>
+        <li>가까운 라이더 배차와 배달 경로·도착 안내</li>
+        <li>가맹점·고객의 배달 진행 확인</li>
+        <li>분실·사고 발생 시 사실 확인과 대응</li>
+      </ul>
+      <h3>3. 보관과 파기</h3>
+      <p>배달이 끝나 목적을 다하면 위치 기록을 파기합니다. 정산 분쟁 대응처럼 꼭 필요한 경우에만 관계 법령이 정한 기간 동안 보관합니다.</p>
+      <h3>4. 동의를 거두는 방법</h3>
+      <p>휴대폰 설정에서 앱의 위치 권한을 끄거나, 아래 연락처로 동의 철회를 요청하실 수 있습니다. 권한을 끄면 배차와 배달 진행 기능은 쓸 수 없습니다.</p>
+      <h3>5. 알려드릴 사항</h3>
+      <p>배달이 진행되는 동안 가맹점과 고객에게 라이더의 위치가 표시될 수 있습니다. 위치정보는 「위치정보의 보호 및 이용 등에 관한 법률」에 따라 관리합니다.</p>
+      <h3>6. 문의처</h3>
+      <p>전화 1688-1825 · 1688-5663 / 이메일 best_2416@naver.com</p>
+      <p class="modal__foot-note">시행일: 2026년 12월 5일</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--sm" type="button" data-modal-close>확인</button>
+    </div>
+  </div>
 </div>
 
 <script src="assets/js/site-config.js"></script>

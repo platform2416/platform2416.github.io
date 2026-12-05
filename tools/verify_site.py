@@ -135,8 +135,107 @@ with sync_playwright() as p:
     mh2 = page.evaluate("document.querySelector('.faq__item:nth-child(1) .faq__a').style.maxHeight")
     check("데스크톱: FAQ 닫힘", expanded2 == "false" and mh2 == "0px", f"aria={expanded2} maxH={mh2}")
 
-    # 다운로드 카드 → 문의 이동
-    page.click("[data-download='rider']")
+    # ---- 다운로드 3그룹 탭 ----
+    page.evaluate("(s) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + window.scrollY - 74)", "#download")
+    page.wait_for_timeout(700)
+
+    def pane_state():
+        return page.evaluate(
+            """() => {
+            const panes = [...document.querySelectorAll('[data-dl-pane]')].map(p => ({
+              name: p.dataset.dlPane, hidden: p.hidden, cards: p.querySelectorAll('.dl-card').length,
+              visible: p.getBoundingClientRect().height > 0 && !p.hidden
+            }));
+            const tabs = [...document.querySelectorAll('[data-dl-tab]')].map(t => ({
+              name: t.dataset.dlTab, sel: t.getAttribute('aria-selected')
+            }));
+            return {panes, tabs};
+            }"""
+        )
+
+    st0 = pane_state()
+    pc_ok = [p for p in st0["panes"] if p["name"] == "pc"][0]
+    check("데스크톱: 다운로드 기본 PC 그룹",
+          pc_ok["visible"] and pc_ok["cards"] == 2 and st0["tabs"][0]["sel"] == "true",
+          json.dumps(st0, ensure_ascii=False))
+
+    page.click("[data-dl-tab='mobile']")
+    page.wait_for_timeout(450)
+    st1 = pane_state()
+    mob = [p for p in st1["panes"] if p["name"] == "mobile"][0]
+    check("데스크톱: 다운로드 3그룹 전환(모바일)",
+          mob["visible"] and mob["cards"] == 3
+          and not [p for p in st1["panes"] if p["name"] == "pc"][0]["visible"]
+          and st1["tabs"][1]["sel"] == "true",
+          json.dumps(st1, ensure_ascii=False))
+    mpane = page.query_selector("#dl-pane-mobile")
+    mpane.screenshot(path=f"{OUT}/05b-desktop-download-mobile.png")
+
+    page.click("[data-dl-tab='etc']")
+    page.wait_for_timeout(450)
+    st2 = pane_state()
+    etc = [p for p in st2["panes"] if p["name"] == "etc"][0]
+    dotnet_href = page.get_attribute("[data-download='dotnet']", "href") or ""
+    dotnet_badge = page.get_attribute("[data-dl-badge='dotnet']", "class") or ""
+    check("데스크톱: 다운로드 3그룹 전환(필수 설치)",
+          etc["visible"] and etc["cards"] == 2 and "microsoft.com" in dotnet_href
+          and "badge--ready" in dotnet_badge and "badge--pending" not in dotnet_badge,
+          f"href={dotnet_href} badge={dotnet_badge}")
+    page.query_selector("#dl-pane-etc").screenshot(path=f"{OUT}/05c-desktop-download-etc.png")
+
+    page.click("[data-dl-tab='pc']")
+    page.wait_for_timeout(350)
+
+    # ---- 라이더 예상 수익 계산기 ----
+    page.evaluate("(s) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + window.scrollY - 70)", "#rider-calc")
+    page.wait_for_timeout(600)
+    base_amt = page.inner_text("#calc-month")
+    check("데스크톱: 계산기 기본값(8시간·5일)", base_amt.replace(",", "") == "1824900", base_amt)
+    page.click("[data-calc-hours='12']")
+    page.click("[data-calc-days='7']")
+    page.wait_for_timeout(300)
+    amt = page.inner_text("#calc-month")
+    expect = round(12 * 3 * 3500 * 7 * 4.345 / 100) * 100
+    check("데스크톱: 계산기 클릭 동작", int(amt.replace(",", "")) == expect, f"{base_amt} -> {amt} (기대 {expect:,})")
+    pressed = page.get_attribute("[data-calc-hours='12']", "aria-pressed")
+    formula = page.inner_text("#calc-formula")
+    check("데스크톱: 계산기 선택 상태·계산식 표시", pressed == "true" and "12시간" in formula and "주 7일" in formula, formula)
+
+    page.fill("#calc-fee", "4000")
+    page.wait_for_timeout(300)
+    amt2 = page.inner_text("#calc-month")
+    expect2 = round(12 * 3 * 4000 * 7 * 4.345 / 100) * 100
+    check("데스크톱: 계산기 단가 입력 반영", int(amt2.replace(",", "")) == expect2, f"{amt2} (기대 {expect2:,})")
+    note = page.inner_text(".calc__note")
+    check("데스크톱: 계산기 참고용 안내 문구",
+          "지역·시간대·피크타임 및 개인 수행 건수에 따라 달라지는 참고용 시뮬레이션입니다" in note, note)
+    page.query_selector("#rider-calc").screenshot(path=f"{OUT}/04b-desktop-calc.png")
+
+    # ---- 약관 모달 / 카톡 자리 ----
+    kakao_txt = page.inner_text("#kakao-link")
+    check("데스크톱: 카카오톡 1:1 상담 자리", "카카오톡" in kakao_txt, kakao_txt)
+    page.click("[data-modal-open='privacy']")
+    page.wait_for_timeout(500)
+    check("데스크톱: 개인정보처리방침 열림",
+          page.is_visible("#modal-privacy") and page.evaluate("document.body.classList.contains('modal-open')")
+          and "개인정보처리방침" in page.inner_text("#modal-privacy .modal__title"))
+    page.screenshot(path=f"{OUT}/09b-desktop-privacy.png")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(450)
+    check("데스크톱: 약관 모달 ESC 닫힘",
+          not page.is_visible("#modal-privacy") and not page.evaluate("document.body.classList.contains('modal-open')"))
+    page.click("[data-modal-open='location']")
+    page.wait_for_timeout(500)
+    loc_ok = page.is_visible("#modal-location") and "위치기반서비스" in page.inner_text("#modal-location .modal__title")
+    page.screenshot(path=f"{OUT}/09c-desktop-location-terms.png")
+    page.click("#modal-location .modal__foot button")
+    page.wait_for_timeout(450)
+    check("데스크톱: 위치기반 약관 열림/확인 닫힘", loc_ok and not page.is_visible("#modal-location"), loc_ok)
+
+    # ---- 다운로드 카드 → 문의 이동 (상담 후 발급 항목) ----
+    page.click("[data-dl-tab='mobile']")
+    page.wait_for_timeout(400)
+    page.click("[data-download='rider_app']")
     page.wait_for_timeout(1200)
     sel_val = page.input_value("#f-type")
     near = page.evaluate("document.querySelector('#contact').getBoundingClientRect().top")
@@ -230,6 +329,39 @@ with sync_playwright() as p:
     closed = not mp.evaluate("document.body.classList.contains('nav-open')")
     dtop = mp.evaluate("document.querySelector('#download').getBoundingClientRect().top")
     check("모바일: 메뉴 링크 이동+닫힘", closed and abs(dtop) < 200, f"closed={closed} top={round(dtop)}")
+
+    # 모바일 계산기
+    mp.evaluate("(s) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + window.scrollY - 60)", "#rider-calc")
+    mp.wait_for_timeout(500)
+    mp.click("[data-calc-hours='6']")
+    mp.click("[data-calc-days='4']")
+    mp.wait_for_timeout(300)
+    mamt = mp.inner_text("#calc-month")
+    mexpect = round(6 * 3 * 3500 * 4 * 4.345 / 100) * 100
+    check("모바일: 계산기 클릭 동작", int(mamt.replace(",", "")) == mexpect, f"{mamt} (기대 {mexpect:,})")
+    mp.query_selector("#rider-calc").screenshot(path=f"{OUT}/24b-mobile-calc.png")
+
+    # 모바일 다운로드 탭
+    mp.evaluate("(s) => window.scrollTo(0, document.querySelector(s).getBoundingClientRect().top + window.scrollY - 60)", "#download")
+    mp.wait_for_timeout(500)
+    mp.click("[data-dl-tab='mobile']")
+    mp.wait_for_timeout(450)
+    mv = mp.evaluate("() => { const p = document.querySelector('#dl-pane-mobile'); return {hidden: p.hidden, cards: p.querySelectorAll('.dl-card').length}; }")
+    check("모바일: 다운로드 3그룹 전환", (not mv["hidden"]) and mv["cards"] == 3, json.dumps(mv))
+    mp.screenshot(path=f"{OUT}/24c-mobile-download-tabs.png")
+    mp.click("[data-dl-tab='etc']")
+    mp.wait_for_timeout(400)
+    mp.screenshot(path=f"{OUT}/24d-mobile-download-etc.png")
+    mp.click("[data-dl-tab='pc']")
+    mp.wait_for_timeout(300)
+
+    # 모바일 약관 모달
+    mp.click("[data-modal-open='privacy']")
+    mp.wait_for_timeout(500)
+    check("모바일: 개인정보처리방침 열림", mp.is_visible("#modal-privacy"))
+    mp.screenshot(path=f"{OUT}/24e-mobile-privacy.png")
+    mp.click("#modal-privacy .modal__foot button")
+    mp.wait_for_timeout(450)
 
     # 모바일 FAQ
     mp.query_selector("#franchise").scroll_into_view_if_needed()

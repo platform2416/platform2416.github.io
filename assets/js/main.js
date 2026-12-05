@@ -250,18 +250,18 @@
   /* ---------- 프로그램 다운로드 카드 ---------- */
   var downloads = (CFG && CFG.downloads) || {};
 
-  function goToContact(type) {
-    if (typeSelect) typeSelect.value = type;
+  function goContact(type, message) {
+    if (type && typeSelect) typeSelect.value = type;
     var contact = document.getElementById("contact");
     if (contact) contact.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     var nameInput = document.getElementById("f-name");
     if (nameInput) window.setTimeout(function () { nameInput.focus({ preventScroll: true }); }, reduceMotion ? 0 : 420);
-    setStatus("문의를 남겨 주시면 프로그램 링크를 안내드립니다.");
+    setStatus(message || "문의를 남겨 주시면 계정에 맞는 설치 파일을 안내드립니다.");
   }
 
   Object.keys(downloads).forEach(function (key) {
     var cfg = downloads[key] || {};
-    var hasFile = !!(cfg.url && cfg.url.trim());
+    var hasFile = !!(cfg.url && String(cfg.url).trim());
     var links = document.querySelectorAll('[data-download="' + key + '"]');
     var badge = document.querySelector('[data-dl-badge="' + key + '"]');
     var meta = document.querySelector('[data-dl-meta="' + key + '"]');
@@ -269,12 +269,16 @@
     if (hasFile) {
       Array.prototype.forEach.call(links, function (link) {
         link.setAttribute("href", cfg.url);
-        link.setAttribute("target", "_blank");
-        link.setAttribute("rel", "noopener");
-        link.textContent = "다운로드";
+        if (/^https?:/i.test(cfg.url)) {
+          link.setAttribute("target", "_blank");
+          link.setAttribute("rel", "noopener");
+        } else {
+          link.removeAttribute("target");
+        }
+        link.textContent = cfg.btnLabel || "다운로드";
       });
       if (badge) {
-        badge.textContent = "정식 배포";
+        badge.textContent = cfg.badge || "정식 배포";
         badge.classList.remove("badge--pending");
         badge.classList.add("badge--ready");
       }
@@ -286,9 +290,188 @@
       Array.prototype.forEach.call(links, function (link) {
         link.addEventListener("click", function (e) {
           e.preventDefault();
-          goToContact("프로그램 문의");
+          goContact("프로그램 문의", "문의를 남겨 주시면 계정에 맞는 설치 파일을 안내드립니다.");
         });
       });
+    }
+  });
+
+  /* ---------- 프로그램 다운로드 3그룹 탭 ---------- */
+  var dlTabs = Array.prototype.slice.call(document.querySelectorAll("[data-dl-tab]"));
+  var dlPanes = Array.prototype.slice.call(document.querySelectorAll("[data-dl-pane]"));
+
+  function showDlTab(name) {
+    dlTabs.forEach(function (tab) {
+      var on = tab.getAttribute("data-dl-tab") === name;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-selected", on ? "true" : "false");
+      tab.setAttribute("tabindex", on ? "0" : "-1");
+    });
+    dlPanes.forEach(function (pane) {
+      var on = pane.getAttribute("data-dl-pane") === name;
+      pane.hidden = !on;
+      pane.classList.toggle("is-active", on);
+    });
+  }
+
+  dlTabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () {
+      showDlTab(tab.getAttribute("data-dl-tab"));
+    });
+    tab.addEventListener("keydown", function (e) {
+      var step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      var next = dlTabs[(i + step + dlTabs.length) % dlTabs.length];
+      showDlTab(next.getAttribute("data-dl-tab"));
+      next.focus();
+    });
+  });
+
+  /* ---------- 라이더 예상 수익 계산기 ---------- */
+  var calc = document.getElementById("rider-calc");
+  if (calc) {
+    var WEEKS_PER_MONTH = 4.345;
+    var calcState = { hours: 8, days: 5 };
+    var monthEl = document.getElementById("calc-month");
+    var dayCountEl = document.getElementById("calc-day-count");
+    var monthCountEl = document.getElementById("calc-month-count");
+    var formulaEl = document.getElementById("calc-formula");
+    var feeEl = document.getElementById("calc-fee");
+    var perHourEl = document.getElementById("calc-perhour");
+
+    var comma = function (n) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    };
+    var round1 = function (n) { return Math.round(n * 10) / 10; };
+    var numText = function (n) {
+      var v = round1(n);
+      var whole = Math.floor(v);
+      var frac = Math.round((v - whole) * 10);
+      return comma(whole) + (frac ? "." + frac : "");
+    };
+
+    var calcRender = function () {
+      var fee = Math.max(0, Number(feeEl && feeEl.value) || 0);
+      var perHour = Math.max(0, Number(perHourEl && perHourEl.value) || 0);
+      var perDay = calcState.hours * perHour;
+      var monthCount = perDay * calcState.days * WEEKS_PER_MONTH;
+      var month = perDay * fee * calcState.days * WEEKS_PER_MONTH;
+
+      if (monthEl) monthEl.textContent = comma(Math.round(month / 100) * 100);
+      if (dayCountEl) dayCountEl.textContent = numText(perDay) + "건";
+      if (monthCountEl) monthCountEl.textContent = comma(Math.round(monthCount)) + "건";
+      if (formulaEl) {
+        formulaEl.textContent =
+          calcState.hours + "시간 × 시간당 " + numText(perHour) + "건 × " +
+          comma(fee) + "원 × 주 " + calcState.days + "일 × " + WEEKS_PER_MONTH + "주";
+      }
+    };
+
+    var syncChips = function () {
+      Array.prototype.forEach.call(calc.querySelectorAll("[data-calc-hours]"), function (btn) {
+        btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-calc-hours")) === calcState.hours ? "true" : "false");
+      });
+      Array.prototype.forEach.call(calc.querySelectorAll("[data-calc-days]"), function (btn) {
+        btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-calc-days")) === calcState.days ? "true" : "false");
+      });
+    };
+
+    Array.prototype.forEach.call(calc.querySelectorAll("[data-calc-hours]"), function (btn) {
+      btn.addEventListener("click", function () {
+        calcState.hours = Number(btn.getAttribute("data-calc-hours")) || 0;
+        syncChips();
+        calcRender();
+      });
+    });
+    Array.prototype.forEach.call(calc.querySelectorAll("[data-calc-days]"), function (btn) {
+      btn.addEventListener("click", function () {
+        calcState.days = Number(btn.getAttribute("data-calc-days")) || 0;
+        syncChips();
+        calcRender();
+      });
+    });
+    [feeEl, perHourEl].forEach(function (input) {
+      if (input) input.addEventListener("input", calcRender);
+    });
+
+    var calcCta = calc.querySelector("[data-calc-cta]");
+    if (calcCta) {
+      calcCta.addEventListener("click", function (e) {
+        e.preventDefault();
+        goContact("기사 지원 · 문의", "기사 지원 문의를 남겨 주시면 담당자가 연락드립니다. 계산한 내용도 같이 적어 주세요.");
+      });
+    }
+
+    syncChips();
+    calcRender();
+  }
+
+  /* ---------- 카카오톡 1:1 상담 ---------- */
+  var kakaoCfg = (CFG && CFG.contact && CFG.contact.kakao) || {};
+  var kakaoLink = document.getElementById("kakao-link");
+  var kakaoNote = document.getElementById("kakao-note");
+  if (kakaoLink) {
+    var kakaoUrl = (kakaoCfg.url || "").trim();
+    if (kakaoUrl) {
+      kakaoLink.setAttribute("href", kakaoUrl);
+      kakaoLink.setAttribute("target", "_blank");
+      kakaoLink.setAttribute("rel", "noopener");
+      if (kakaoNote) kakaoNote.textContent = "카카오톡 채널로 바로 연결됩니다.";
+    } else {
+      kakaoLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        goContact("기타", "카카오톡 상담 채널을 준비하고 있습니다. 전화 주시면 바로 안내드립니다.");
+      });
+    }
+  }
+
+  /* ---------- 개인정보처리방침 / 위치기반서비스 약관 모달 ---------- */
+  var openModalEl = null;
+  var modalReturnFocus = null;
+
+  function openModal(name) {
+    var el = document.getElementById("modal-" + name);
+    if (!el) return;
+    modalReturnFocus = document.activeElement;
+    el.hidden = false;
+    document.body.classList.add("modal-open");
+    window.requestAnimationFrame(function () { el.classList.add("is-open"); });
+    openModalEl = el;
+    var closeBtn = el.querySelector(".modal__close");
+    window.setTimeout(function () { if (closeBtn) closeBtn.focus(); }, 60);
+  }
+
+  function closeModal(el) {
+    if (!el) return;
+    el.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    var target = el;
+    window.setTimeout(function () { target.hidden = true; }, 220);
+    openModalEl = null;
+    if (modalReturnFocus && modalReturnFocus.focus) modalReturnFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-modal-open]"), function (btn) {
+    btn.addEventListener("click", function () { openModal(btn.getAttribute("data-modal-open")); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".modal"), function (m) {
+    m.addEventListener("click", function (e) {
+      if (e.target.closest("[data-modal-close]")) closeModal(m);
+    });
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!openModalEl) return;
+    if (e.key === "Escape") { closeModal(openModalEl); return; }
+    if (e.key === "Tab") {
+      var items = openModalEl.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!items.length) return;
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 })();

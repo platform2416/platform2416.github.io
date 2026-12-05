@@ -30,21 +30,39 @@ tools/prep_images.py           블로그 이미지를 웹용 webp로 변환
 ### 1) 프로그램 다운로드 링크 연결 (가장 많이 쓸 부분)
 
 GitHub Releases에 APK·설치파일을 올린 뒤 `assets/js/site-config.js`의 `url`만 채우면
-카드가 바로 "다운로드" 버튼으로 바뀝니다.
+카드가 바로 "다운로드" 버튼으로 바뀝니다. 다운로드 칸은 3그룹(데스크탑 / 모바일 / 필수 설치)으로
+나뉘어 있고, 항목 키는 아래와 같습니다.
 
 ```js
 downloads: {
-  rider: {
-    url: "https://github.com/platform2416/platform2416.github.io/releases/latest/download/spiderk-rider.apk",
-    version: "v1.0.0",
-    updated: "2026.12.10",
-    size: "18.4MB"
-  },
-  ...
+  admin_pc:   { url: "..." },  // 데스크탑 — 스파이더K 관리자 PC (Windows)
+  merchant_pc:{ url: "..." },  // 데스크탑 — 스파이더K 가맹점 PC (Windows)
+  rider_app:  { url: "..." },  // 모바일 — 라이더 앱 (Android / iOS)
+  admin_app:  { url: "..." },  // 모바일 — 관리자 앱 (Android)
+  merchant_app:{ url: "..." }, // 모바일 — 가맹점 앱 (Android / APK 직접 다운)
+  dotnet:     { url: "https://www.microsoft.com/en-us/download/details.aspx?id=30653" },
+  guide:      { url: "..." }   // 필수 설치 — 가맹점·지점 사용 가이드(PDF)
 }
 ```
 
-`url`이 비어 있으면 지금처럼 "상담 후 링크 발급" 상태로 두고 문의 폼으로 안내합니다.
+- `dotnet`(.NET Framework 4.5)은 Microsoft 공식 주소가 이미 들어 있어 "공식 페이지 열기"로 열립니다.
+- `url`이 비어 있으면 "상담 후 링크 발급" 상태로 두고 문의 폼으로 안내합니다.
+- `btnLabel`(버튼 글자), `badge`(배지 글자)를 넣으면 문구를 바꿀 수 있습니다.
+
+### 1-1) 카카오톡 1:1 상담 연결
+
+```js
+contact: { kakao: { url: "https://pf.kakao.com/_xxxxxxxx" } }
+```
+
+`url`을 채우면 페이지 아래 "카카오톡 1:1 상담" 버튼이 채널로 바로 연결됩니다.
+비워 두면 "채널 링크 준비 중"으로 표시되고 문의 폼으로 안내합니다.
+
+### 1-2) 라이더 수익 계산기 값
+
+계산기는 `index.html`의 `#rider-calc` 블록입니다. 건당 배달료·시간당 건수 기본값은
+입력칸 `value`(3500 / 3), 월 환산은 `assets/js/main.js`의 `WEEKS_PER_MONTH`(4.345주)를 씁니다.
+지역별 기본 단가를 바꾸고 싶으면 `#calc-fee`의 `value`만 고치면 됩니다.
 
 ### 2) 연락처 바꾸기
 
@@ -88,8 +106,10 @@ python3 -m http.server 8765
 python3 tools/verify_site.py
 ```
 
-모바일 390×844 / PC 1280×800 화면, 메뉴·FAQ·폼·게시글 이동, 가로 넘침,
-콘솔 에러를 자동으로 확인하고 스크린샷을 남깁니다.
+모바일 390×844 / PC 1280×800 화면, 메뉴·FAQ·수익 계산기·다운로드 3그룹 탭·약관 모달·폼·게시글 이동,
+가로 넘침, 콘솔 에러를 자동으로 확인하고 스크린샷을 남깁니다.
+
+> 이 환경에서 Chromium이 안 뜨면 `LD_LIBRARY_PATH=/workspace/.browser-libs/usr/lib/x86_64-linux-gnu`를 붙여 실행하세요.
 
 ## GitHub Pages 올리기
 
@@ -110,5 +130,8 @@ git push -u origin main
 ## 안내 문구 원칙
 
 - 확인되지 않은 지점 수·기사 수·매출·연혁은 넣지 않았습니다.
-- 프로그램 설치 파일은 아직 배포 전이라 "상담 후 링크 발급"으로 표시했습니다.
+- 라이더 수익 계산기는 건당 배달료·시간당 건수를 직접 바꾸는 가정값 시뮬레이션이며,
+  하단에 "지역·시간대·피크타임 및 개인 수행 건수에 따라 달라지는 참고용 시뮬레이션"임을 밝혀 두었습니다.
+- 개인정보처리방침·위치기반서비스 이용약관은 페이지 안 모달로 요약해 두었고, 정식 전문은 가입·계약 시 서면으로 확정한다고 안내했습니다.
+- 프로그램 설치 파일은 아직 배포 전이라 "상담 후 링크 발급"으로 표시했습니다(.NET Framework 4.5만 Microsoft 공식 페이지).
 - 문의 폼은 서버로 보내지 않습니다. 메일 앱(`mailto:`)으로 넘기거나 내용을 복사해 보내는 방식입니다.
